@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Вход в аккаунт — AuthForm</title>
+      <link rel="stylesheet" href="css/style.css" />
+      <script src="js/main.js" defer></script> <!-- defer говорит браузеру параллельно загружать скрипт и сам сайт -->
+  </head>
+  <body>
+
+    <!-- Ссылка для клавиатурной навигации: первый Tab ведёт сразу к форме -->
+    <a class="skip-link" href="#main">Перейти к форме входа</a>
+
+    <header>
+      <a class="logo" href="#" aria-label="AuthForm — на главную">AuthForm</a>
+        <nav aria-label="Основная навигация">
+          <ul class="nav-list">
+            <li><a href="#">Главная</a></li>
+            <li><a href="#">О проекте</a></li>
+            <li><a href="#">Помощь</a></li>
+          </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+      <section class="auth-card" aria-labelledby="auth-title">
+
+        <h1 id="auth-title">Войти в аккаунт</h1>
+        <p class="auth-lead">Введите e-mail и пароль или выберите соцсеть.</p>
+
+        <section class="social" aria-labelledby="social-title">
+          <h2 id="social-title" class="visually-hidden">Войти через соцсети</h2>
+
+          <button type="button" class="btn btn--social" data-provider="google">
+            <span class="btn__icon" aria-hidden="true">G</span>
+            <span class="btn__label">Войти через Google</span>
+          </button>
+
+          <button type="button" class="btn btn--social" data-provider="github">
+            <span class="btn__icon" aria-hidden="true">GH</span>
+            <span class="btn__label">Войти через GitHub</span>
+          </button>
+
+          <button type="button" class="btn btn--social" data-provider="vk">
+            <span class="btn__icon" aria-hidden="true">VK</span>
+            <span class="btn__label">Войти через VK</span>
+          </button>
+        </section>
+
+        <p class="divider"><span>или по e-mail</span></p>
+
+        <!-- novalidate: сообщения об ошибках покажет наш JS, а не браузер -->
+         <!-- action="#": куда отправить данные (адрес серверного обработчика). Сервера нет, поэтому заглушка -->
+        <form id="login-form" action="#" method="post" novalidate>
+          <fieldset class="credentials">
+            <legend class="visually-hidden">Данные для входа</legend>
+
+            <div class="field">
+              <label for="email">E-mail</label> <!-- for="email" связка с id="email" -->
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="name@example.com"
+                autocomplete="email"
+                inputmode="email"
+                autocapitalize="off"
+                spellcheck="false"
+                required
+                aria-describedby="email-hint email-error"/>
+              <p id="email-hint" class="field__hint">Например, name@example.com</p>
+              <p id="email-error" class="field__error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="password">Пароль</label>
+              <div class="field__control">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  autocomplete="current-password"
+                  minlength="8"
+                  required
+                  aria-describedby="password-hint password-error"/>
+                <button
+                  type="button"
+                  class="field__toggle"
+                  aria-controls="password"
+                  aria-pressed="false">
+                  Показать
+                </button>
+              </div>
+              <p id="password-hint" class="field__hint">
+                Не короче 8 символов, хотя бы одна буква и одна цифра
+              </p>
+              <p id="password-error" class="field__error" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <div class="form-row">
+            <div class="checkbox">
+              <input type="checkbox" id="remember" name="remember" />
+              <label for="remember">Сохранять сессию</label>
+            </div>
+            <a class="link" href="#">Забыли пароль?</a>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn--primary">
+            <span class="btn__label">Войти</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+
+          <!-- Общая область для сообщений, скринридер озвучит текст при его появлении -->
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+
+        <p class="auth-footnote">Нет аккаунта? <a class="link" href="#">Зарегистрироваться</a></p>
+      </section>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+      <p>© 2026 AuthForm. Учебный проект по курсу «Разработка на JS».</p>
+      <nav aria-label="Служебные ссылки">
+        <ul class="nav-list">
+          <li><a href="#">Условия</a></li>
+          <li><a href="#">Конфиденциальность</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </body>
+</html>
