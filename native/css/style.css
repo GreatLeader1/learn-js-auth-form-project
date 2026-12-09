@@ -1,0 +1,631 @@
+/* ==========================================================================
+   AuthForm — стили нативной версии (неообрутализм)
+   Структура файла:
+   1. Переменные (дизайн-токены)
+   2. Сброс и базовые стили
+   3. Служебные классы (visually-hidden, skip-link)
+   4. Каркас страницы (шапка, main, подвал)
+   5. Карточка и типографика
+   6. Кнопки
+   7. Поля формы
+   8. Чекбокс
+   9. Сообщения формы
+   10. Анимации (@keyframes)
+   11. Адаптивность (media queries)
+   ========================================================================== */
+
+/* 1. ПЕРЕМЕННЫЕ ----------------------------------------------------------- */
+:root {
+  --ink: #000000;
+  --paper: #ffffff;
+  --bg: #c9b6ff;
+  --accent: #ffd23f;
+  --pink: #ff8fb1;
+  --mint: #7be0ad;
+  --blue: #1d4ed8; /* кольцо фокуса */
+  --error: #c1121f;
+
+  --border: 3px solid var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow-md: 5px 5px 0 var(--ink);
+  --card-shadow: 6px 6px 0 var(--ink);
+
+  --font: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* 2. СБРОС И БАЗА --------------------------------------------------------- */
+*
+/* *::before, */
+/* *::after */ {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Стили для тега: общий вид страницы */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  font-family: var(--font);
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(#0004 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+h1,
+h2 {
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  background-color: var(--accent);
+}
+
+/* Видимый фокус для всех интерактивных элементов */
+:focus-visible {
+  outline: 4px solid var(--blue);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--accent);
+}
+
+/* 3. СЛУЖЕБНЫЕ КЛАССЫ ----------------------------------------------------- */
+
+/* Виден только скринридеру */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip-link: спрятана, пока на ней нет фокуса */
+.skip-link {
+  position: absolute;
+  top: -5rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  background-color: var(--accent);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* 4. КАРКАС СТРАНИЦЫ ------------------------------------------------------ */
+
+/* Селектор по тегу: в разметке у шапки нет класса */
+header,
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--paper);
+}
+
+header {
+  border-bottom: 4px solid var(--ink);
+}
+
+.site-footer {
+  font-size: 0.9rem;
+  border-top: 4px solid var(--ink);
+}
+
+.logo {
+  padding: 0.15rem 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+  background-color: var(--accent);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.logo:hover {
+  background-color: var(--pink);
+  transform: rotate(-3deg);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-weight: 700;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+/* 5. КАРТОЧКА И ТИПОГРАФИКА ----------------------------------------------- */
+.auth-card {
+  width: 100%;
+  max-width: 30rem;
+  padding: 1.25rem;
+  background-color: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: var(--card-shadow);
+  animation: card-in 0.45s ease-out both;
+}
+
+.auth-lead {
+  margin: 0.5rem 0 1.5rem;
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Линия с текстом посередине */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  font-weight: 700;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-top: var(--border);
+}
+
+.link {
+  font-weight: 700;
+}
+
+.auth-footnote {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+/* 6. КНОПКИ --------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  background-color: var(--paper);
+  border: var(--border);
+  border-radius: 0;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+/* Кнопка «вдавливается» */
+.btn:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.btn:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Недоступная кнопка (но не в состоянии загрузки) */
+.btn:disabled:not(.is-loading) {
+  color: #333333;
+  background-color: #d9d9d9;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primary {
+  background-color: var(--accent);
+}
+
+.btn--primary:hover {
+  background-color: var(--pink);
+}
+
+/* Селектор по идентификатору */
+#submit-btn {
+  width: 100%;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+}
+
+.btn--social {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.btn--social .btn__label {
+  flex: 1;
+  text-align: left;
+}
+
+.btn__icon {
+  display: grid;
+  place-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background-color: var(--paper);
+  border: var(--border);
+}
+
+/* Селекторы по атрибуту: цвет значка зависит от провайдера */
+[data-provider="google"] .btn__icon {
+  background-color: var(--accent);
+}
+
+[data-provider="github"] .btn__icon {
+  background-color: var(--bg);
+}
+
+[data-provider="vk"] .btn__icon {
+  background-color: var(--pink);
+}
+
+/* Спиннер основной кнопки: появляется только при загрузке */
+.btn__spinner {
+  display: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid var(--ink);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.btn.is-loading .btn__spinner {
+  display: inline-block;
+}
+
+/* У соцкнопок загрузка — вращающийся значок */
+.btn--social.is-loading .btn__icon {
+  animation: spin 0.8s linear infinite;
+}
+
+.btn.is-loading {
+  cursor: progress;
+}
+
+/* 7. ПОЛЯ ФОРМЫ ----------------------------------------------------------- */
+.credentials {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.field input {
+  width: 100%;
+  height: 3rem;
+  padding: 0 0.9rem;
+  background-color: var(--paper);
+  border: var(--border);
+  border-radius: 0;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.15s ease, background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.field input::placeholder {
+  color: #595959;
+  opacity: 1;
+}
+
+.field input:focus {
+  background-color: #fff6c2;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* Ошибка: ставится JS через aria-invalid="true" */
+input[aria-invalid="true"] {
+  border-color: var(--error);
+  box-shadow: 4px 4px 0 var(--error);
+  animation: shake 0.4s ease;
+}
+
+.field__hint {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  color: #444444;
+}
+
+.field__error {
+  margin-top: 0.4rem;
+  font-weight: 700;
+  color: var(--error);
+}
+
+/* Пустое сообщение об ошибке не занимает места, но остаётся в DOM для aria-live */
+.field__error:empty {
+  margin: 0;
+}
+
+/* Поле пароля с кнопкой «Показать» */
+.field__control {
+  position: relative;
+}
+
+.field__control input {
+  padding-right: 6.5rem;
+}
+
+.field__toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  min-height: 2rem;
+  padding: 0 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  background-color: var(--bg);
+  border: var(--border);
+  transition: background-color 0.15s ease;
+}
+
+.field__toggle:hover {
+  background-color: var(--accent);
+}
+
+.field__toggle[aria-pressed="true"] {
+  background-color: var(--accent);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* 8. ЧЕКБОКС -------------------------------------------------------------- */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.checkbox label {
+  margin: 0;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: 0;
+  background-color: var(--paper);
+  border: var(--border);
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+/* Галочка рисуется псевдоэлементом */
+input[type="checkbox"]::before {
+  content: "";
+  width: 0.9rem;
+  height: 0.9rem;
+  background-color: var(--ink);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+  transition: transform 0.12s ease;
+}
+
+.checkbox input:checked {
+  background-color: var(--accent);
+}
+
+.checkbox input:checked::before {
+  transform: scale(1);
+}
+
+/* 9. СООБЩЕНИЯ ФОРМЫ ------------------------------------------------------ */
+.form-status:not(:empty) {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  background-color: var(--paper);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* JS задаёт data-state: info | error | success */
+.form-status[data-state="info"] {
+  background-color: #e4dcff;
+}
+
+.form-status[data-state="error"] {
+  background-color: #ffd6d6;
+  border-color: var(--error);
+}
+
+.form-status[data-state="success"] {
+  background-color: #b9f6ca;
+}
+
+/* 10. АНИМАЦИИ ------------------------------------------------------------ */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* «Дрожащее» поле при неверном вводе */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+/* Единственное «само по себе» движение: появление карточки при загрузке */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translate(-12px, 12px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    box-shadow: var(--card-shadow);
+  }
+}
+
+/* Уважаем настройку «уменьшить движение» */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Индикатор загрузки оставляем, но делаем медленнее */
+  .btn__spinner,
+  .btn--social.is-loading .btn__icon {
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+/* 11. АДАПТИВНОСТЬ (mobile-first) -----------------------------------------
+   Базовые стили выше рассчитаны на узкие телефоны.
+   Брейкпоинты в rem, чтобы они учитывали настройки шрифта пользователя. */
+
+/* 30rem = 480px: карточка достигает максимальной ширины (30rem),
+   поэтому можно увеличить отступы, тени и заголовок */
+@media (min-width: 30rem) {
+  :root {
+    --card-shadow: 10px 10px 0 var(--ink);
+  }
+
+  .auth-card {
+    padding: 2rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  header,
+  .site-footer {
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+/* 64rem = 1024px: широкие экраны (ноутбуки и мониторы) —
+   больше воздуха и крупнее карточка */
+@media (min-width: 64rem) {
+  main {
+    padding: 3rem 2rem 4rem;
+  }
+
+  .auth-card {
+    max-width: 34rem;
+    padding: 2.5rem;
+  }
+
+  h1 {
+    font-size: 2.75rem;
+  }
+}

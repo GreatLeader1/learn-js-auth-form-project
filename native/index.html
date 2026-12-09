@@ -6,6 +6,8 @@
       <title>Вход в аккаунт — AuthForm</title>
       <link rel="stylesheet" href="css/style.css" />
       <script src="js/main.js" defer></script> <!-- defer говорит браузеру параллельно загружать скрипт и сам сайт -->
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;800&display=swap" />
   </head>
   <body>
 
@@ -51,7 +53,7 @@
         <p class="divider"><span>или по e-mail</span></p>
 
         <!-- novalidate: сообщения об ошибках покажет наш JS, а не браузер -->
-         <!-- action="#": куда отправить данные (адрес серверного обработчика). Сервера нет, поэтому заглушка -->
+        <!-- action="#": куда отправить данные (адрес серверного обработчика). Сервера нет, поэтому заглушка -->
         <form id="login-form" action="#" method="post" novalidate>
           <fieldset class="credentials">
             <legend class="visually-hidden">Данные для входа</legend>
@@ -120,7 +122,6 @@
       </section>
     </main>
 
-    <!-- ПОДВАЛ -->
     <footer class="site-footer">
       <p>© 2026 AuthForm. Учебный проект по курсу «Разработка на JS».</p>
       <nav aria-label="Служебные ссылки">
