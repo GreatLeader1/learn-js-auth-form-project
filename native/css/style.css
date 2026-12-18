@@ -600,3 +600,54 @@ input[type="checkbox"]::before {
     font-size: 2.75rem;
   }
 }
+
+/* 12. БОНУС: СНЕГ, КОНФЕТТИ, БАННЕР СЕССИИ */
+
+/* Частицы: движением управляют переменные, которые задаёт JS */
+.particle {
+  position: fixed;
+  top: 0;
+  left: var(--x);
+  z-index: -1; /* снег идёт позади карточки */
+  width: var(--size);
+  height: var(--size);
+  background-color: var(--color, var(--paper));
+  border: 2px solid var(--ink);
+  pointer-events: none;
+  animation: fall var(--duration) linear var(--delay) infinite;
+}
+
+/* Конфетти падает один раз поверх всего */
+.particle--confetti {
+  z-index: 100;
+  animation: fall var(--duration) ease-in var(--delay) 1 both;
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(360deg);
+  }
+}
+
+/* Баннер «Вы вошли как ...» */
+.session-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  background-color: #b9f6ca;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.session-banner .btn {
+  min-height: 2.25rem;
+  box-shadow: var(--shadow-sm);
+}
