@@ -165,11 +165,11 @@
     - `noUnusedLocals`, `noUnusedParameters` – не дают оставлять неиспользуемый код;
     - `module: "ESNext"`, `moduleResolution: "bundler"` – импорты без расширений и `import type`, как их понимает Vite;
     - `verbatimModuleSyntax` и `isolatedModules` – каждый файл компилируется отдельно, поэтому типы импортируются только через `import type` (иначе Vite пытался бы импортировать их как значения);
-    - `erasableSyntaxOnly` – запрещает синтаксис, который нельзя просто удалить при транспиляции (enum, параметры свойств в конструкторе и т.п.);
+    - `erasableSyntaxOnly` – запрещает синтаксис, который нельзя просто удалить при транспиляции (enum, параметры свойств в конструкторе и т. п.);
     - `target: "ES2022"`, `lib: ["ES2022", "DOM", "DOM.Iterable"]`, `types: ["vite/client"]` – современный синтаксис и типы DOM и Vite;
     - `noEmit: true` – `tsc` только проверяет типы, а сборкой занимается Vite.
 
-    **Свои типы** лежат в `src/types.ts`: `Provider`, `Credentials`, `SessionData`, `LoadedSession`, `KeyValueStorage`, `SessionStoragePair`, `StatusState`, `FieldConfig`, `ParticleOptions`. Они описывают данные формы, сессии, конфигурацию полей и частиц. Код разбит на модули: `validation.ts`, `credentials.ts`, `session.ts`, `particles.ts`, `utils.ts`, `main.ts`.
+    **Свои типы** лежат в `src/types.ts`: `Provider`, `Credentials`, `SessionData`, `LoadedSession`, `KeyValueStorage`, `SessionStoragePair`, `StatusState`, `FieldConfig`, `ParticleOptions`. Они описывают данные формы, сессии, конфигурацию полей и частиц. Код разбит на модули по ответственности: `validation.ts`, `credentials.ts`, `session.ts`, `particles.ts`, `utils.ts`, `main.ts`.
 
     **Проверка типизации:** скрипт `npm run typecheck` (`tsc --noEmit`). Он же выполняется первым шагом в `npm run build` (`tsc --noEmit && vite build`), поэтому сборка с ошибкой типов не соберётся.
 
@@ -289,7 +289,7 @@
 ## Бонусы
 
 - **Снег на фоне.** JS создаёт 30 частиц, CSS-анимация `fall` (через `@keyframes` и CSS-переменные: позиция, размер, скорость, снос, задержка) двигает их сверху вниз.
-- **Конфетти и пасхалка.** Классический код Konami (`↑ ↑ ↓ ↓ ← → ← → B A`) выводит секретное сообщение в области статуса.
+- **Конфетти и пасхалка.** Классический код Konami (`↑ ↑ ↓ ↓ ← → ← → B A`) запускает разноцветное конфетти (частицы `.particle--confetti` с анимацией `fall`) и выводит секретное сообщение в области статуса. При `prefers-reduced-motion` конфетти не запускается.
 - **Имитация входа через соцсети.** Кнопки Google, GitHub и VK показывают загрузку (крутящийся значок), а затем сообщение «Демо-режим: вход через \[соцсеть\] не подключён». Обработчик один на все кнопки.
 - **Показ пароля.** Кнопка «Показать / Скрыть» переключает тип поля и `aria-pressed`.
 - **Живая валидация.** Ошибка исчезает, как только поле исправлено; при ошибке поле «трясётся» (`@keyframes shake`).
